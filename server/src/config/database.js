@@ -3,7 +3,9 @@ const Database = require("better-sqlite3");
 const fs = require("fs");
 const path = require("path");
 
-const dbPath = path.resolve(__dirname, "../../edqra.db");
+const dbPath = process.env.EDQRA_DB_PATH
+  ? path.resolve(process.env.EDQRA_DB_PATH)
+  : path.resolve(__dirname, "../../edqra.db");
 
 const db = new Database(dbPath);
 
